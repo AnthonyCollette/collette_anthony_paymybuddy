@@ -57,7 +57,7 @@ public class AuthController {
                 .secure(false)
                 .sameSite("Strict")
                 .path("/")
-                .maxAge(Duration.ofDays(7))
+                .maxAge(0)
                 .build();
 
         return ResponseEntity.ok()

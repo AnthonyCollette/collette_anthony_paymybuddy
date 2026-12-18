@@ -8,11 +8,14 @@ import lombok.Data;
 import java.math.BigDecimal;
 
 @Data
-public class AmountRequest {
+public class TransferDTO {
 
+    int id;
     @NotNull
     @Positive
     @Digits(integer = 8, fraction = 2)
     BigDecimal amount;
-
+    String description;
+    int receiver_id;
+    int sender_id;
 }

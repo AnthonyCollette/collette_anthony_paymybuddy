@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/connection")
 public class ConnectionController {
@@ -21,10 +23,10 @@ public class ConnectionController {
     }
 
     @PostMapping
-    ResponseEntity<String> addConnection(@Valid @RequestBody ConnectionDTO connectionDTO) {
+    ResponseEntity<Map<String, String>> addConnection(@Valid @RequestBody ConnectionDTO connectionDTO) {
 
         connectionService.addConnection(connectionDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body("New connection added.");
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.<String, String>of("message", "Nouveau contact ajouté."));
 
     }
 
