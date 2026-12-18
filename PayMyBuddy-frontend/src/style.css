@@ -35,6 +35,12 @@ input {
     color: #828282;
 }
 
+.container {
+    max-width: 1280px;
+    width: 90%;
+    margin: 0 auto;
+}
+
 .btn--primary {
     background-color: var(--primary-color);
     padding: 14px 28px;
@@ -46,6 +52,19 @@ input {
 
     &:hover {
         background-color: hsl(30, 100%, 40%);
+    }
+}
+
+.btn--secondary {
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 16px;
+    padding: 32px 37px;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        background-color: hsl(212, 100%, 40%);
     }
 }
 
@@ -258,4 +277,58 @@ main:has(.connection-page) {
     text-decoration: underline;
     margin: 0 auto;
     color: var(--secondary-color);
+}
+
+.pay-form {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+
+    input {
+        color: black;
+    }
+
+    button {
+        margin-left: 45px;
+    }
+}
+
+.section-pay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    input {
+        font-size: 24px;
+        font-weight: 500;
+        &::placeholder {
+            color: black;
+        }
+    }
+
+    select {
+        padding: 12px 16px;
+        font-size: 24px;
+    }
+}
+
+.section-pay__balance {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 50px;
+
+    input[type="number"] {
+        color: black;
+    }
+}
+
+.add-funds-form {
+    position: relative;
+
+    .form-message {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+    }
 }

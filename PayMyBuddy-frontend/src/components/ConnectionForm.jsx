@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 const ConnectionForm = () => {
     const [apiResponseSuccess, setApiResponseSuccess] = useState(null);
     const [apiResponseError, setApiResponseError] = useState(null);
+
+    const { refreshUser } = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -23,6 +26,7 @@ const ConnectionForm = () => {
                 if (response.ok) {
                     setApiResponseSuccess(data.message);
                     setApiResponseError(null);
+                    refreshUser();
                 } else {
                     setApiResponseError(data.message);
                     setApiResponseSuccess(null);

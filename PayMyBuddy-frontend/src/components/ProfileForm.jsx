@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const PASSWORD_REGEX = /^[A-Za-z0-9@$!%*?&#_-]+$/;
+
 const ProfileForm = () => {
     const [userData, setUserData] = useState({
         username: "",
@@ -21,16 +23,39 @@ const ProfileForm = () => {
             .then((response) => response.json())
             .then((data) => {
                 console.log(data);
-                setUserData(data);
+                setUserData({
+                    username: data.username,
+                    email: data.email,
+                    password: "",
+                });
             })
             .catch((error) => {
                 console.error("Error:", error);
             });
     };
 
+    const validatePassword = (value) => {
+        if (/\s/.test(value)) {
+            return "Le mot de passe ne doit pas contenir d'espace.";
+        }
+        if (!PASSWORD_REGEX.test(value)) {
+            return "Caractères autorisés : lettres, chiffres, et @$!%*?&#_-";
+        }
+        if (value.length < 8) {
+            return "Le mot de passe doit contenir au moins 8 caractères.";
+        }
+        return "";
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const url = import.meta.env.VITE_API_URL + "/user";
+        if (
+            userData.password != null &&
+            !validatePassword.test(userData.password)
+        ) {
+            return validatePassword.test(userData.password);
+        }
         fetch(url, {
             method: "PUT",
             credentials: "include",
@@ -91,7 +116,7 @@ const ProfileForm = () => {
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="mot de passe"
+                        placeholder="********"
                         onChange={(e) =>
                             setUserData({
                                 ...userData,
@@ -112,6 +137,9 @@ const ProfileForm = () => {
             <button type="submit" className="btn--primary">
                 Modifier
             </button>
+
+            {success && <p>{success}</p>}
+            {error && <p>{error}</p>}
         </form>
     );
 };
